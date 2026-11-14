@@ -6,12 +6,26 @@
 //
 
 import SwiftUI
+import FirebaseCore
 
 @main
 struct ChessTrackerApp: App {
+    @State private var authService = AuthService()
+    
+    init() {
+        FirebaseApp.configure()
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootTabView()
+                .environment(authService)
+                .task {
+                    await authService.signInIfNeeded()
+                }
+            
         }
     }
 }
+
+
