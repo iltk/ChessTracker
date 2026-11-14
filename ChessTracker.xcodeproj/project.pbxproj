@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		41966F4E30A8EF9100A9034F /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 41966F4D30A8EF9100A9034F /* FirebaseAuth */; };
+		41966F5030A8EF9100A9034F /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 41966F4F30A8EF9100A9034F /* FirebaseFirestore */; };
+		41966F5330A8F03100A9034F /* ChessKit in Frameworks */ = {isa = PBXBuildFile; productRef = 41966F5230A8F03100A9034F /* ChessKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		41966F3330A8E41500A9034F /* ChessTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChessTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +29,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				41966F4E30A8EF9100A9034F /* FirebaseAuth in Frameworks */,
+				41966F5330A8F03100A9034F /* ChessKit in Frameworks */,
+				41966F5030A8EF9100A9034F /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +74,9 @@
 			);
 			name = ChessTracker;
 			packageProductDependencies = (
+				41966F4D30A8EF9100A9034F /* FirebaseAuth */,
+				41966F4F30A8EF9100A9034F /* FirebaseFirestore */,
+				41966F5230A8F03100A9034F /* ChessKit */,
 			);
 			productName = ChessTracker;
 			productReference = 41966F3330A8E41500A9034F /* ChessTracker.app */;
@@ -94,6 +106,10 @@
 			);
 			mainGroup = 41966F2A30A8E41500A9034F;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				41966F4C30A8EF9100A9034F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				41966F5130A8F03100A9034F /* XCRemoteSwiftPackageReference "chesskit-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 41966F3430A8E41500A9034F /* Products */;
 			projectDirPath = "";
@@ -328,6 +344,43 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		41966F4C30A8EF9100A9034F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+		41966F5130A8F03100A9034F /* XCRemoteSwiftPackageReference "chesskit-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/chesskit-app/chesskit-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.17.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		41966F4D30A8EF9100A9034F /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 41966F4C30A8EF9100A9034F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		41966F4F30A8EF9100A9034F /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 41966F4C30A8EF9100A9034F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		41966F5230A8F03100A9034F /* ChessKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 41966F5130A8F03100A9034F /* XCRemoteSwiftPackageReference "chesskit-swift" */;
+			productName = ChessKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 41966F2B30A8E41500A9034F /* Project object */;
 }
