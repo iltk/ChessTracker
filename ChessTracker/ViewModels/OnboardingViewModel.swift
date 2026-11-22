@@ -32,10 +32,10 @@ final class OnboardingViewModel {
         errorMessage = nil
         isLoading = true
         do {
-            let profile = try await api.fetchProfile(username: cleanUsername)
-            playerSummary = profile.username
+            let stats = try await api.fetchStats(username: cleanUsername)
+            playerSummary = "\(cleanUsername) · \(stats.ratingSummary)"
         } catch {
-            errorMessage = error.localizedDescription                  
+            errorMessage = error.localizedDescription
         }
         isLoading = false
     }
