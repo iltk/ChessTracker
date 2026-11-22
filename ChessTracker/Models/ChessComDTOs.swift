@@ -42,3 +42,58 @@ struct ModeStatsDTO: Decodable {
 struct RatingDTO: Decodable {
     let rating: Int
 }
+
+
+/// The list of monthly archive URLs,
+struct ArchivesDTO: Decodable {
+    let archives: [URL]
+}
+
+/// All games from one monthly archive
+struct MonthlyGamesDTO: Decodable {
+    let games: [GameDTO]
+}
+
+/// single game as chess.com sends it.
+struct GameDTO: Decodable {
+    let url: String
+    
+    /// The game record in pgn (Portable Game Notation)
+    let pgn: String?
+    let endTime: Int
+    let rated: Bool
+    
+    /// game speed like bullet rapid etc
+    let timeClass: String
+    
+    /// kind of chess was played where  "chess" is normal chess
+    let rules: String
+
+    /// convert it to the game that app uses
+    func toGame(for username: String) -> Game? {
+        ///if this isn't normal chess, skip it
+        if rules != "chess" {
+            return nil
+        }
+        ///Skip games without a game record
+        guard let pgn else {
+            return nil
+        }
+
+        return Game(
+            url: url,
+            endDate: Date(timeIntervalSince1970: TimeInterval(endTime)),
+            timeClass: TimeClass(rawValue: timeClass) ?? .daily,
+            rated: rated,
+            color: .white,
+            result: .loss,
+            userRating: 0,
+            opponentName: "",
+            opponentRating: 0,
+            openingFamily: "Unknown",
+            openingName: "Unknown",
+            pgn: pgn,
+            moveCount: 0
+        )
+    }
+}

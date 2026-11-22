@@ -6,22 +6,22 @@
 //
 
 import Foundation
+import SwiftData
 import Observation
 
 /// Logic for the onboarding screen.
 @Observable
 final class OnboardingViewModel {
     var username = ""
-    
-    /// Text shown when the player is found
     var playerSummary: String?
-    /// Error text shown in red, or nil when there's no error.
     var errorMessage: String?
     var isLoading = false
+    var isImporting = false
+    /// How many games the import saved
+    var importedCount: Int?
 
     let api = ChessComService()
 
-    ///  username without spaces, in lowercase.
     var cleanUsername: String {
         username.trimmingCharacters(in: .whitespaces).lowercased()
     }
@@ -38,5 +38,17 @@ final class OnboardingViewModel {
             errorMessage = error.localizedDescription
         }
         isLoading = false
+    }
+
+    /// Imports the player's games and saves them on the device.
+    func importGames(syncService: GameSyncService, context: ModelContext) async {
+        errorMessage = nil
+        isImporting = true
+        do {
+            importedCount = try await syncService.importInitial(username: cleanUsername, context: context)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        isImporting = false
     }
 }

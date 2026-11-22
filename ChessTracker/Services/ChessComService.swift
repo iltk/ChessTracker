@@ -35,6 +35,18 @@ struct ChessComService {
         let data = try await fetchData(from: baseURL + username.lowercased() + "/stats")
         return try makeDecoder().decode(PlayerStatsDTO.self, from: data)
     }
+    
+    /// Gets the URLs of all monthly game archives
+    func fetchArchives(username: String) async throws -> [URL] {
+        let data = try await fetchData(from: baseURL + username.lowercased() + "/games/archives")
+        return try makeDecoder().decode(ArchivesDTO.self, from: data).archives
+    }
+
+    /// Gets every game from one monthly archive
+    func fetchMonth(_ url: URL) async throws -> [GameDTO] {
+        let data = try await fetchData(from: url.absoluteString)
+        return try makeDecoder().decode(MonthlyGamesDTO.self, from: data).games
+    }
 
     /// Downloads data from a URL and checks that the request worked.
     private func fetchData(from urlString: String) async throws -> Data {

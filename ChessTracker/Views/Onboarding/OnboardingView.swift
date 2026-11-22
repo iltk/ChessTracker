@@ -6,10 +6,13 @@
 //
 
 import SwiftUI
+import SwiftData
 
 /// home screen where the user links their chess.com account.
 struct OnboardingView: View {
     @State private var viewModel = OnboardingViewModel()
+    @Environment(GameSyncService.self) private var syncService
+    @Environment(\.modelContext) private var context
 
     var body: some View {
         VStack(spacing: 20) {
@@ -37,11 +40,22 @@ struct OnboardingView: View {
 
             if viewModel.isLoading {
                 ProgressView("Looking up player…")
+            } else if viewModel.isImporting {
+                ProgressView("Importing games…")
+            } else if let count = viewModel.importedCount {
+                Label("Saved \(count) games", systemImage: "tray.and.arrow.down.fill")
+                    .foregroundStyle(.green)
             } else if let summary = viewModel.playerSummary {
                 Label("Player found", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.green)
                 Text(summary)
                     .foregroundStyle(.secondary)
+                Button("Import games") {
+                    Task {
+                        await viewModel.importGames(syncService: syncService, context: context)
+                    }
+                }
+                .buttonStyle(.borderedProminent)
             } else {
                 Button("Find player") {
                     Task {
@@ -66,4 +80,6 @@ struct OnboardingView: View {
 
 #Preview {
     OnboardingView()
+        .environment(GameSyncService())
+        .modelContainer(for: Game.self, inMemory: true)
 }
