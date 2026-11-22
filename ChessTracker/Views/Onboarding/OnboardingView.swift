@@ -30,6 +30,10 @@ struct OnboardingView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .textFieldStyle(.roundedBorder)
+                .onChange(of: viewModel.username) {
+                    viewModel.playerSummary = nil
+                    viewModel.errorMessage = nil
+                }
 
             if viewModel.isLoading {
                 ProgressView("Looking up player…")
@@ -46,6 +50,12 @@ struct OnboardingView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(viewModel.cleanUsername.isEmpty)
+            }
+
+            if let error = viewModel.errorMessage {
+                Text(error)
+                    .foregroundStyle(.red)
+                    .multilineTextAlignment(.center)
             }
 
             Spacer()

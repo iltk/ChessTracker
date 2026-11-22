@@ -8,11 +8,26 @@
 
 import Foundation
 
-/// dowloand data from the public chess.com API
+/// error  shown to the user when chess.com can't reched
+enum ChessComError: LocalizedError {
+    case userNotFound
+    case badResponse
+
+    var errorDescription: String? {
+        switch self {
+        case .userNotFound:
+            return "No chess.com player with that username."
+        case .badResponse:
+            return "chess.com didn't respond correctly. Try again later."
+        }
+    }
+}
+
+/// downloads data from the public chess.com API.
 struct ChessComService {
     let baseURL = "https://api.chess.com/pub/player/"
     
-    /// chess.com  asks to add this so if smth they can contact the one who sends api 
+    /// chess.com  asks to add this so if smth they can contact the one who sends api
     let userAgent = "ChessTracker/1.0 taracan096@gmail.com"
 
     /// Gets a player's profile from chess.com.
@@ -24,7 +39,7 @@ struct ChessComService {
     /// Downloads data from a URL and checks that the request worked.
     private func fetchData(from urlString: String) async throws -> Data {
         guard let url = URL(string: urlString) else {
-            throw URLError(.badURL)
+            throw ChessComError.badResponse
         }
 
         var request = URLRequest(url: url)
@@ -33,8 +48,11 @@ struct ChessComService {
         let (data, response) = try await URLSession.shared.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
 
+        if status == 404 {
+            throw ChessComError.userNotFound
+        }
         if status != 200 {
-            throw URLError(.badServerResponse)
+            throw ChessComError.badResponse                            
         }
         return data
     }

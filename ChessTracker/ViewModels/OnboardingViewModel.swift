@@ -8,17 +8,20 @@
 import Foundation
 import Observation
 
-/// Logic for the onboarding screen
+/// Logic for the onboarding screen.
 @Observable
 final class OnboardingViewModel {
     var username = ""
-    /// Text shown when the player is found.
+    
+    /// Text shown when the player is found
     var playerSummary: String?
+    /// Error text shown in red, or nil when there's no error.
+    var errorMessage: String?
     var isLoading = false
 
     let api = ChessComService()
 
-    /// The username without spaces, in lowercase.
+    ///  username without spaces, in lowercase.
     var cleanUsername: String {
         username.trimmingCharacters(in: .whitespaces).lowercased()
     }
@@ -26,12 +29,13 @@ final class OnboardingViewModel {
     /// Looks up the player on chess.com.
     func findPlayer() async {
         playerSummary = nil
+        errorMessage = nil
         isLoading = true
         do {
             let profile = try await api.fetchProfile(username: cleanUsername)
             playerSummary = profile.username
         } catch {
-            print("Find player failed: \(error)")
+            errorMessage = error.localizedDescription                  
         }
         isLoading = false
     }
