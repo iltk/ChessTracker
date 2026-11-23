@@ -41,7 +41,11 @@ struct OnboardingView: View {
             if viewModel.isLoading {
                 ProgressView("Looking up player…")
             } else if viewModel.isImporting {
-                ProgressView("Importing games…")
+                ProgressView(value: Double(syncService.monthsDone),
+                             total:Double(max(syncService.monthsTotal, 1)))
+                Text("\(syncService.monthsDone) of \(syncService.monthsTotal) months · \(syncService.gamesSaved) games")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             } else if let count = viewModel.importedCount {
                 Label("Saved \(count) games", systemImage: "tray.and.arrow.down.fill")
                     .foregroundStyle(.green)
