@@ -10,11 +10,9 @@ import SwiftData
 
 /// apps main screen
 struct RootTabView: View {
-    @Query private var games: [Game]   ///TODO: temp for testing
-
     var body: some View {
         TabView {
-            Text("\(games.count) games saved")
+            OpeningsView()
                 .tabItem { Label("Openings", systemImage: "chart.bar") }
 
             Text("Study")
