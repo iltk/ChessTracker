@@ -68,6 +68,9 @@ struct GameDTO: Decodable {
     
     /// kind of chess was played where  "chess" is normal chess
     let rules: String
+    
+    /// link to the opening on chess.com, the opening name is read from it.
+    let eco: String?
     ///represent a single player in game
     let white: PlayerSideDTO
     let black: PlayerSideDTO
@@ -104,6 +107,29 @@ struct GameDTO: Decodable {
         } else if GameDTO.drawResults.contains(playerSide.result) {
             result = .draw
         }
+        
+        /// Gets the opening names from chess.com's opening link.
+        /// like /openings/Sicilian-Defense-Najdorf-Variation-6.Bg5"
+        /// to family "Sicilian Defense", full "Sicilian Defense Najdorf Variation 6.Bg5"
+        func openingNames() -> (family: String, full: String) {
+            
+            guard let eco else {
+                return ("Unknown", "Unknown")
+            }
+            
+            // Text after the last api  "/" like Sicilian-Defense-Najdorf-Variation-6.Bg5
+            let lastPart = eco.components(separatedBy: "/").last ?? ""
+            // split the name into words
+            let words = lastPart.components(separatedBy: "-")
+            // get first 2 words like Sicilian Defense
+            let family = words.prefix(2).joined(separator: " ")
+            /// sombine all words tg like Sicilian Defense Najdorf Variation 6.Bg5
+            let full = words.joined(separator: " ")
+            
+            return (family, full)
+        }
+
+        let opening = openingNames()
 
         return Game(
             url: url,
@@ -115,12 +141,15 @@ struct GameDTO: Decodable {
             userRating: playerSide.rating,
             opponentName: opponent.username,
             opponentRating: opponent.rating,
-            openingFamily: "Unknown",
-            openingName: "Unknown",
+            openingFamily: opening.family,
+            openingName: opening.full,
             pgn: pgn,
-            moveCount: 0
+            // pattern, number + dot + space ("1. ", "2. " etc) = one full move
+            moveCount: pgn.matches(of: /\d+\.\s/).count,
         )
     }
+    
+    
 }
 
 /// songle player in a game
@@ -129,3 +158,6 @@ struct PlayerSideDTO: Decodable {
     let rating: Int
     let result: String
 }
+
+
+
