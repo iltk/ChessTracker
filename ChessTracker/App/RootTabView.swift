@@ -5,13 +5,16 @@
 //  Created by Illia on 2026-11-14.
 //
 
-
 import SwiftUI
+import SwiftData
 
+/// apps main screen
 struct RootTabView: View {
+    @Query private var games: [Game]   ///TODO: temp for testing
+
     var body: some View {
         TabView {
-            Text("Openings")
+            Text("\(games.count) games saved")
                 .tabItem { Label("Openings", systemImage: "chart.bar") }
 
             Text("Study")
@@ -25,4 +28,5 @@ struct RootTabView: View {
 
 #Preview {
     RootTabView()
+        .modelContainer(for: Game.self, inMemory: true)
 }

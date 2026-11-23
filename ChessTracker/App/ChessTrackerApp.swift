@@ -11,6 +11,7 @@ import FirebaseCore
 
 @main
 struct ChessTrackerApp: App {
+    @AppStorage(StorageKeys.username) private var username = ""
     @State private var authService = AuthService()
     @State private var syncService = GameSyncService()
 
@@ -20,13 +21,19 @@ struct ChessTrackerApp: App {
 
     var body: some Scene {
         WindowGroup {
-            OnboardingView()
-                .environment(authService)
-                .environment(syncService)
-                .task {
-                    await authService.signInIfNeeded()
+            Group {
+                if username.isEmpty {
+                    OnboardingView()
+                } else {
+                    RootTabView()
                 }
+            }
+            .environment(authService)
+            .environment(syncService)
+            .task {
+                await authService.signInIfNeeded()
+            }
         }
-        .modelContainer(for: Game.self)                  
+        .modelContainer(for: Game.self)
     }
 }

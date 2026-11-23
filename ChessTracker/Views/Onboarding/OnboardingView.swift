@@ -13,6 +13,7 @@ struct OnboardingView: View {
     @State private var viewModel = OnboardingViewModel()
     @Environment(GameSyncService.self) private var syncService
     @Environment(\.modelContext) private var context
+    @AppStorage(StorageKeys.username) private var storedUsername = ""
 
     var body: some View {
         VStack(spacing: 20) {
@@ -57,6 +58,9 @@ struct OnboardingView: View {
                 Button("Import games") {
                     Task {
                         await viewModel.importGames(syncService: syncService, context: context)
+                        if viewModel.importedCount != nil {
+                            storedUsername = viewModel.cleanUsername
+                        }
                     }
                 }
                 .buttonStyle(.borderedProminent)
