@@ -68,6 +68,12 @@ struct GameDTO: Decodable {
     
     /// kind of chess was played where  "chess" is normal chess
     let rules: String
+    ///represent a single player in game
+    let white: PlayerSideDTO
+    let black: PlayerSideDTO
+
+    /// chess.com result codes that mean a draw
+    static let drawResults = ["agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"]
 
     /// convert it to the game that app uses
     func toGame(for username: String) -> Game? {
@@ -80,20 +86,46 @@ struct GameDTO: Decodable {
             return nil
         }
 
+        ///find which side is the user
+        let player = username.lowercased()
+        let isWhite = white.username.lowercased() == player
+        let isBlack = black.username.lowercased() == player
+        if !isWhite && !isBlack {
+            return nil
+        }
+
+        let playerSide = isWhite ? white : black
+        let opponent = isWhite ? black : white
+
+        // Result from the user's side, assume player lost intially
+        var result = GameResult.loss
+        if playerSide.result == "win" {
+            result = .win
+        } else if GameDTO.drawResults.contains(playerSide.result) {
+            result = .draw
+        }
+
         return Game(
             url: url,
             endDate: Date(timeIntervalSince1970: TimeInterval(endTime)),
             timeClass: TimeClass(rawValue: timeClass) ?? .daily,
             rated: rated,
-            color: .white,
-            result: .loss,
-            userRating: 0,
-            opponentName: "",
-            opponentRating: 0,
+            color: isWhite ? .white : .black,
+            result: result,
+            userRating: playerSide.rating,
+            opponentName: opponent.username,
+            opponentRating: opponent.rating,
             openingFamily: "Unknown",
             openingName: "Unknown",
             pgn: pgn,
             moveCount: 0
         )
     }
+}
+
+/// songle player in a game
+struct PlayerSideDTO: Decodable {
+    let username: String
+    let rating: Int
+    let result: String
 }
