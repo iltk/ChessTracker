@@ -14,12 +14,7 @@ struct OpeningsView: View {
     var body: some View {
         NavigationStack {
             List(OpeningStatsCalculator.openingStats(games: games)) { stats in
-                HStack {
-                    Text(stats.family)
-                    Spacer()
-                    Text("\(stats.games) games \(Int(stats.score.rounded()))%")
-                        .foregroundStyle(.secondary)
-                }
+                OpeningRowView(stats: stats)
             }
             .navigationTitle("Openings")
         }
