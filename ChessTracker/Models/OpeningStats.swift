@@ -22,6 +22,11 @@ struct OpeningStats: Identifiable {
         }
         return (Double(wins) + 0.5 * Double(draws)) / Double(games) * 100
     }
+    
+    /// true when there are too few games for the score to mean much
+    var isLowSample: Bool {
+        games < 5
+    }
 
     ///sisnce each fimaliy appears once used as id
     var id: String { family }

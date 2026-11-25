@@ -21,17 +21,28 @@ struct OpeningRowView: View {
                     .font(.headline)
             }
 
-            Text("\(stats.games) games · \(stats.wins)W \(stats.draws)D \(stats.losses)L")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            HStack {
+                Text("\(stats.games) games · \(stats.wins)W \(stats.draws)D \(stats.losses)L")
+                if stats.isLowSample {
+                    Text("few games")
+                        .padding(.horizontal, 6)
+                        .background(.gray.opacity(0.2), in: Capsule())
+                }
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
 
             WDLBarView(wins: stats.wins, draws: stats.draws, losses: stats.losses)
         }
         .padding(.vertical, 4)
+        .opacity(stats.isLowSample ? 0.5 : 1)
     }
 }
 
 #Preview {
-    OpeningRowView(stats: OpeningStats(family: "Italian Game", games: 10, wins: 5, draws: 2, losses: 3))
-        .padding()
+    VStack {
+        OpeningRowView(stats: OpeningStats(family: "Italian Game", games: 10, wins: 5, draws: 2, losses: 3))
+        OpeningRowView(stats: OpeningStats(family: "Bird Opening", games: 2, wins: 1, draws: 0, losses: 1))
+    }
+    .padding()
 }
