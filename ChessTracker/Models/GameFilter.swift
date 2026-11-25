@@ -7,6 +7,7 @@
 
 import Foundation
 
+
 /// time control options for the filter
 enum TimeControlFilter: String, CaseIterable, Identifiable {
     case all
@@ -17,7 +18,18 @@ enum TimeControlFilter: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
+/// Colour options for the filter
+enum ColorFilter: String, CaseIterable, Identifiable {
+    case both
+    case white
+    case black
+
+    var id: String { rawValue }
+}
+
 /// The filter choices on the Openings tab
 struct GameFilter {
     var timeControl = TimeControlFilter.all
+    var color = ColorFilter.both
+    var ratedOnly = false
 }

@@ -17,12 +17,7 @@ struct OpeningsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Picker("Time control", selection: $viewModel.filter.timeControl) {
-                    ForEach(TimeControlFilter.allCases) { option in
-                        Text(option.rawValue.capitalized).tag(option)
-                    }
-                }
-                .pickerStyle(.segmented)
+                FilterBarView(filter: $viewModel.filter)
 
                 ForEach(viewModel.rows(from: games)) { stats in
                     OpeningRowView(stats: stats)

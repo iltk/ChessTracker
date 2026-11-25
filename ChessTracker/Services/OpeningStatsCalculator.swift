@@ -16,8 +16,16 @@ enum OpeningStatsCalculator {
         var result: [Game] = []
 
         for game in games {
-            // time control, skip games of another speed,
+            //  skip games of another time/speed
             if filter.timeControl != .all && game.timeClass.rawValue != filter.timeControl.rawValue {
+                continue
+            }
+            // skip games played with the other colour,
+            if filter.color != .both && game.color.rawValue != filter.color.rawValue {
+                continue
+            }
+            //  skip casual games 
+            if filter.ratedOnly && !game.rated {
                 continue
             }
             result.append(game)
