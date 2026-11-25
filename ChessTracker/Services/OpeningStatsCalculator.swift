@@ -13,16 +13,29 @@ enum OpeningStatsCalculator {
     /// Groups games by opening family and counts them groups by most played first
     static func openingStats(games: [Game]) -> [OpeningStats] {
         var result: [OpeningStats] = []
-
+        
         for game in games {
-            
-            // check if this family already in the list
-            if let index = result.firstIndex(where: { stats in stats.family == game.openingFamily }) {
-                result[index].games += 1
-            } else {
-                result.append(OpeningStats(family: game.openingFamily, games: 1))
+            // Find this family's row, or add a new one
+            let index: Int
+            if let found = result.firstIndex(where: { stats in stats.family == game.openingFamily }) {
+                index = found
+            }
+            else{
+                result.append(OpeningStats(family: game.openingFamily))
+                index = result.count - 1
+            }
+            // Count the game and its result
+            result[index].games += 1
+            switch game.result {
+            case .win:
+                result[index].wins += 1
+            case .draw:
+                result[index].draws += 1
+            case .loss:
+                result[index].losses += 1
             }
         }
+
 
         // sort by most played first
         result.sort(by: { a, b in a.games > b.games })

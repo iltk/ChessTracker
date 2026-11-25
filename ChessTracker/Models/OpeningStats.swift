@@ -7,11 +7,22 @@
 
 import Foundation
 
-/// Stats for one opening family
+/// Stats for one opening family: one row on the Openings tab.
 struct OpeningStats: Identifiable {
     let family: String
-    var games: Int
+    var games = 0
+    var wins = 0
+    var draws = 0
+    var losses = 0
 
-    /// Each family appears once
+    /// score  in percent, wher a win is 1 point, a draw 0.5, a loss 0
+    var score: Double {
+        if games == 0 {
+            return 0
+        }
+        return (Double(wins) + 0.5 * Double(draws)) / Double(games) * 100
+    }
+
+    ///sisnce each fimaliy appears once used as id
     var id: String { family }
 }

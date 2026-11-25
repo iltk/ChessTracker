@@ -17,7 +17,7 @@ struct OpeningsView: View {
                 HStack {
                     Text(stats.family)
                     Spacer()
-                    Text("\(stats.games) games")
+                    Text("\(stats.games) games \(Int(stats.score.rounded()))%")
                         .foregroundStyle(.secondary)
                 }
             }
