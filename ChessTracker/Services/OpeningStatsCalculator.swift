@@ -9,6 +9,23 @@ import Foundation
 
 /// works out opening statistics from saved games
 enum OpeningStatsCalculator {
+    
+    
+    /// keeps only the games that match the filter
+    static func filter(games: [Game], filter: GameFilter) -> [Game] {
+        var result: [Game] = []
+
+        for game in games {
+            // time control, skip games of another speed,
+            if filter.timeControl != .all && game.timeClass.rawValue != filter.timeControl.rawValue {
+                continue
+            }
+            result.append(game)
+        }
+
+        return result
+    }
+    
 
     /// Groups games by opening family and counts them groups by most played first
     static func openingStats(games: [Game]) -> [OpeningStats] {
