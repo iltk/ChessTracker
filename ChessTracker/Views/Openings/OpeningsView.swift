@@ -29,8 +29,13 @@ struct OpeningsView: View {
                 FilterBarView(filter: $viewModel.filter)
 
                 ForEach(viewModel.rows(from: games)) { stats in
-                    OpeningRowView(stats: stats)
+                    NavigationLink(value: stats.family) {
+                        OpeningRowView(stats: stats)
+                    }
                 }
+            }
+            .navigationDestination(for: String.self) { family in         
+                OpeningDetailView(family: family)
             }
             .navigationTitle("Openings")
             .searchable(text: $viewModel.filter.searchText, prompt: "Search openings")
