@@ -39,4 +39,16 @@ final class OpeningsViewModel {
             errorMessage = error.localizedDescription
         }
     }
+    
+    /// Deletes all saved games. Returns true if it worked.
+    func switchUser(syncService: GameSyncService, context: ModelContext) -> Bool {
+        errorMessage = nil
+        do {
+            try syncService.clearAll(context: context)
+            return true
+        } catch {
+            errorMessage = error.localizedDescription
+            return false
+        }
+    }
 }

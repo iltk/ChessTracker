@@ -47,6 +47,18 @@ struct OpeningsView: View {
                 } label: {
                     Label("Sort", systemImage: "arrow.up.arrow.down")
                 }
+
+                Menu {
+                    Button(role: .destructive) {
+                        if viewModel.switchUser(syncService: syncService, context: context) {
+                            username = ""         
+                        }
+                    } label: {
+                        Label("Switch user", systemImage: "person.crop.circle.badge.xmark")
+                    }
+                } label: {
+                    Label("More", systemImage: "ellipsis.circle")
+                }
             }
         }
     }
