@@ -9,15 +9,23 @@
 import SwiftUI
 import SwiftData
 
-/// every opening played, with its score and results
+/// every opening played, with its score and results.
 struct OpeningsView: View {
     @Query(sort: \Game.endDate, order: .reverse) private var games: [Game]
+    @Environment(GameSyncService.self) private var syncService
+    @Environment(\.modelContext) private var context
+    @AppStorage(StorageKeys.username) private var username = ""
     @State private var viewModel = OpeningsViewModel()
 
     var body: some View {
         NavigationStack {
             List {
-                SummaryCardsView(summary: viewModel.summary(from: games))   
+                if let error = viewModel.errorMessage {
+                    Text(error)
+                        .foregroundStyle(.red)
+                }
+
+                SummaryCardsView(summary: viewModel.summary(from: games))
                 FilterBarView(filter: $viewModel.filter)
 
                 ForEach(viewModel.rows(from: games)) { stats in
@@ -25,7 +33,10 @@ struct OpeningsView: View {
                 }
             }
             .navigationTitle("Openings")
-            .searchable(text: $viewModel.filter.searchText,prompt: "Search openings")
+            .searchable(text: $viewModel.filter.searchText, prompt: "Search openings")
+            .refreshable {
+                await viewModel.refresh(username: username, syncService: syncService, context: context)
+            }
             .toolbar {
                 Menu {
                     Picker("Sort", selection: $viewModel.sort) {
@@ -43,5 +54,6 @@ struct OpeningsView: View {
 
 #Preview {
     OpeningsView()
+        .environment(GameSyncService())
         .modelContainer(for: Game.self, inMemory: true)
 }

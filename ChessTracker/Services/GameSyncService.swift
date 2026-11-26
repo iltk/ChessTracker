@@ -33,6 +33,15 @@ final class GameSyncService {
         ///Returns how many games were saved
         return gamesSaved
     }
+    
+    /// Downloads the newest month again to get games played since the last import.
+    func syncCurrentMonth(username: String, context: ModelContext) async throws {
+        let archives = try await api.fetchArchives(username: username)
+        guard let newest = archives.last else {
+            return
+        }
+        try await importMonths([newest], username: username, context: context)
+    }
 
     /// Downloads each month one by one, saves its games and updates the progress
     private func importMonths(_ urls: [URL], username: String, context: ModelContext) async throws {

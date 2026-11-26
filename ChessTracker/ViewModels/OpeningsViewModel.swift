@@ -9,12 +9,14 @@
 
 import Foundation
 import Observation
+import SwiftData        
 
 /// holds the filter and builds the rows
 @Observable
 final class OpeningsViewModel {
     var filter = GameFilter()
     var sort = SortOption.mostGames
+    var errorMessage: String?
 
     /// for shows row of  filter the games, then group them into openings
     func rows(from games: [Game]) -> [OpeningStats] {
@@ -27,5 +29,14 @@ final class OpeningsViewModel {
     func summary(from games: [Game]) -> SummaryStats {
         let filtered = OpeningStatsCalculator.filter(games: games, filter: filter)
         return OpeningStatsCalculator.summary(games: filtered)
+    }
+    
+    func refresh(username: String, syncService: GameSyncService, context: ModelContext) async {
+        errorMessage = nil
+        do {
+            try await syncService.syncCurrentMonth(username: username, context: context)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 }
