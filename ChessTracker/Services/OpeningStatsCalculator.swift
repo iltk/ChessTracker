@@ -66,4 +66,40 @@ enum OpeningStatsCalculator {
         result.sort(by: { a, b in a.games > b.games })
         return result
     }
+    
+    /// Score in percent for a list of games: a win counts 1 point, a draw 0.5.
+    static func score(games: [Game]) -> Double {
+        if games.isEmpty {
+            return 0
+        }
+        var points = 0.0
+        for game in games {
+            if game.result == .win {
+                points += 1
+            } else if game.result == .draw {
+                points += 0.5
+            }
+        }
+        return points / Double(games.count) * 100
+    }
+
+    /// Overall numbers for the summary cards. Games must be sorted newest first.
+    static func summary(games: [Game]) -> SummaryStats {
+        var whiteGames: [Game] = []
+        var blackGames: [Game] = []
+        for game in games {
+            if game.color == .white {
+                whiteGames.append(game)
+            } else {
+                blackGames.append(game)
+            }
+        }
+
+        var summary = SummaryStats()
+        summary.rating = games.first?.userRating ?? 0   // newest game's rating
+        summary.overallScore = score(games: games)
+        summary.whiteScore = score(games: whiteGames)
+        summary.blackScore = score(games: blackGames)
+        return summary
+    }
 }

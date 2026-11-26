@@ -20,4 +20,10 @@ final class OpeningsViewModel {
         let filtered = OpeningStatsCalculator.filter(games: games, filter: filter)
         return OpeningStatsCalculator.openingStats(games: filtered)
     }
+    
+    /// The summary card numbers for the filtered games.
+    func summary(from games: [Game]) -> SummaryStats {
+        let filtered = OpeningStatsCalculator.filter(games: games, filter: filter)
+        return OpeningStatsCalculator.summary(games: filtered)
+    }
 }

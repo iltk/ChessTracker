@@ -11,12 +11,13 @@ import SwiftData
 
 /// every opening played, with its score and results
 struct OpeningsView: View {
-    @Query private var games: [Game]
+    @Query(sort: \Game.endDate, order: .reverse) private var games: [Game]
     @State private var viewModel = OpeningsViewModel()
 
     var body: some View {
         NavigationStack {
             List {
+                SummaryCardsView(summary: viewModel.summary(from: games))   
                 FilterBarView(filter: $viewModel.filter)
 
                 ForEach(viewModel.rows(from: games)) { stats in
