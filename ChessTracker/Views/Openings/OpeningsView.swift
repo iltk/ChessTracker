@@ -25,6 +25,7 @@ struct OpeningsView: View {
                 }
             }
             .navigationTitle("Openings")
+            .searchable(text: $viewModel.filter.searchText, prompt: "Search openings")  
         }
     }
 }

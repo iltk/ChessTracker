@@ -28,6 +28,10 @@ enum OpeningStatsCalculator {
             if filter.ratedOnly && !game.rated {
                 continue
             }
+            // skip openings whose name doesn't contain the search text.
+            if !filter.searchText.isEmpty && !game.openingFamily.localizedCaseInsensitiveContains(filter.searchText) {
+                continue
+            }
             result.append(game)
         }
 

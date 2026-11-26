@@ -32,4 +32,5 @@ struct GameFilter {
     var timeControl = TimeControlFilter.all
     var color = ColorFilter.both
     var ratedOnly = false
+    var searchText = ""
 }
