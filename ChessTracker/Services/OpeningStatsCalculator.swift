@@ -106,4 +106,24 @@ enum OpeningStatsCalculator {
         summary.blackScore = score(games: blackGames)
         return summary
     }
+    
+    /// Sorts the opening rows. For "lowest score", openings with few games go last.
+    static func sorted(stats: [OpeningStats], by option: SortOption) -> [OpeningStats] {
+        var result = stats
+
+        if option == .mostGames {
+            result.sort(by: { a, b in a.games > b.games })
+        } else {
+            result.sort(by: { a, b in
+                // Openings with enough games come before low-sample ones.
+                if a.isLowSample != b.isLowSample {
+                    return !a.isLowSample
+                }
+                // Otherwise, lowest score first.
+                return a.score < b.score
+            })
+        }
+
+        return result
+    }
 }

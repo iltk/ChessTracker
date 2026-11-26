@@ -14,11 +14,13 @@ import Observation
 @Observable
 final class OpeningsViewModel {
     var filter = GameFilter()
+    var sort = SortOption.mostGames
 
     /// for shows row of  filter the games, then group them into openings
     func rows(from games: [Game]) -> [OpeningStats] {
-        let filtered = OpeningStatsCalculator.filter(games: games, filter: filter)
-        return OpeningStatsCalculator.openingStats(games: filtered)
+            let filtered = OpeningStatsCalculator.filter(games: games, filter: filter)
+            let stats = OpeningStatsCalculator.openingStats(games: filtered)
+            return OpeningStatsCalculator.sorted(stats: stats, by: sort)  
     }
     
     /// The summary card numbers for the filtered games.

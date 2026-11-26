@@ -34,3 +34,12 @@ struct GameFilter {
     var ratedOnly = false
     var searchText = ""
 }
+
+
+/// How the opening list is sorted
+enum SortOption: String, CaseIterable, Identifiable {
+    case mostGames = "Most games"
+    case lowestScore = "Lowest score"
+
+    var id: String { rawValue }
+}

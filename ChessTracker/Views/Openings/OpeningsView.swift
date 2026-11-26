@@ -25,7 +25,18 @@ struct OpeningsView: View {
                 }
             }
             .navigationTitle("Openings")
-            .searchable(text: $viewModel.filter.searchText, prompt: "Search openings")  
+            .searchable(text: $viewModel.filter.searchText,prompt: "Search openings")
+            .toolbar {
+                Menu {
+                    Picker("Sort", selection: $viewModel.sort) {
+                        ForEach(SortOption.allCases) { option in
+                            Text(option.rawValue).tag(option)
+                        }
+                    }
+                } label: {
+                    Label("Sort", systemImage: "arrow.up.arrow.down")
+                }
+            }
         }
     }
 }
