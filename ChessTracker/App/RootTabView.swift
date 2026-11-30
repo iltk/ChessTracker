@@ -15,7 +15,7 @@ struct RootTabView: View {
             OpeningsView()
                 .tabItem { Label("Openings", systemImage: "chart.bar") }
 
-            Text("Study")
+            StudyNotesView()
                 .tabItem { Label("Study", systemImage: "book") }
 
             Text("Clubs")

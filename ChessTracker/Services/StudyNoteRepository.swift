@@ -41,4 +41,9 @@ final class StudyNoteRepository {
                 self?.notes = result
             }
     }
+    
+    /// Saves a new note in Firestore. 
+    func add(_ note: StudyNote, userID: String) throws {
+        _ = try collection(for: userID).addDocument(from: note)
+    }
 }

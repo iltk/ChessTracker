@@ -10,6 +10,7 @@ import SwiftUI
 struct StudyNotesView: View {
     @Environment(AuthService.self) private var authService
     @State private var viewModel = StudyNotesViewModel()
+    @State private var showingAddNote = false
 
     var body: some View {
         NavigationStack {
@@ -40,8 +41,19 @@ struct StudyNotesView: View {
                                            description: Text("Notes about openings you want to improve appear here."))
                 }
             }
-            .navigationTitle("Study")
-            .task(id: authService.userID) {
+            .toolbar {
+                Button {
+                    showingAddNote = true
+                } label: {
+                    Label("Add note", systemImage: "plus")
+                }
+                .disabled(authService.userID == nil)
+            }
+            .sheet(isPresented: $showingAddNote) {
+                if let userID = authService.userID {
+                    AddNoteView(viewModel: viewModel, userID: userID)
+                }
+            }            .task(id: authService.userID) {
                 if let userID = authService.userID {
                     viewModel.start(userID: userID)
                 }

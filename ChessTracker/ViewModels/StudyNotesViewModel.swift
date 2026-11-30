@@ -23,4 +23,15 @@ final class StudyNotesViewModel {
     func start(userID: String) {
         repository.startListening(userID: userID)
     }
+        func addNote(title: String, opening: String, notes: String, userID: String) -> Bool {
+        errorMessage = nil
+        let note = StudyNote(title: title, opening: opening, notes: notes, createdAt: Date())
+        do {
+            try repository.add(note, userID: userID)
+            return true
+        } catch {
+            errorMessage = error.localizedDescription
+            return false
+        }
+    }
 }

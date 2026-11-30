@@ -8,29 +8,26 @@
 
 
 import Foundation
+import SwiftData
 import Observation
-import SwiftData        
 
 /// holds the filter and builds the rows
 @Observable
 final class OpeningsViewModel {
     var filter = GameFilter()
-    var sort = SortOption.mostGames
     var errorMessage: String?
 
     /// for shows row of  filter the games, then group them into openings
-    func rows(from games: [Game]) -> [OpeningStats] {
-            let filtered = OpeningStatsCalculator.filter(games: games, filter: filter)
-            let stats = OpeningStatsCalculator.openingStats(games: filtered)
-            return OpeningStatsCalculator.sorted(stats: stats, by: sort)  
+    func rows(from games: [Game]) -> [OpeningStats] {let filtered = OpeningStatsCalculator.filter(games: games, filter: filter)
+        return OpeningStatsCalculator.openingStats(games: filtered)
     }
-    
+
     /// The summary card numbers for the filtered games.
     func summary(from games: [Game]) -> SummaryStats {
         let filtered = OpeningStatsCalculator.filter(games: games, filter: filter)
         return OpeningStatsCalculator.summary(games: filtered)
     }
-    
+
     func refresh(username: String, syncService: GameSyncService, context: ModelContext) async {
         errorMessage = nil
         do {
@@ -39,7 +36,7 @@ final class OpeningsViewModel {
             errorMessage = error.localizedDescription
         }
     }
-    
+
     /// Deletes all saved games. Returns true if it worked.
     func switchUser(syncService: GameSyncService, context: ModelContext) -> Bool {
         errorMessage = nil
