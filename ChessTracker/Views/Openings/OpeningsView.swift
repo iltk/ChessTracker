@@ -26,15 +26,30 @@ struct OpeningsView: View {
                 }
 
                 SummaryCardsView(summary: viewModel.summary(from: games))
-                FilterBarView(filter: $viewModel.filter)
 
+                // Only rapid games are imported, so say so.
+                Label("Rapid games only", systemImage: "timer")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                // Filters
+                VStack(spacing: 10) {
+                    Picker("Colour", selection: $viewModel.filter.color) {
+                        ForEach(ColorFilter.allCases) { option in
+                            Text(option.rawValue.capitalized).tag(option)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+
+                // One row per opening; tap to open its detail screen.
                 ForEach(viewModel.rows(from: games)) { stats in
                     NavigationLink(value: stats.family) {
                         OpeningRowView(stats: stats)
                     }
                 }
             }
-            .navigationDestination(for: String.self) { family in         
+            .navigationDestination(for: String.self) { family in
                 OpeningDetailView(family: family)
             }
             .navigationTitle("Openings")
@@ -44,19 +59,9 @@ struct OpeningsView: View {
             }
             .toolbar {
                 Menu {
-                    Picker("Sort", selection: $viewModel.sort) {
-                        ForEach(SortOption.allCases) { option in
-                            Text(option.rawValue).tag(option)
-                        }
-                    }
-                } label: {
-                    Label("Sort", systemImage: "arrow.up.arrow.down")
-                }
-
-                Menu {
                     Button(role: .destructive) {
                         if viewModel.switchUser(syncService: syncService, context: context) {
-                            username = ""         
+                            username = ""          // empty username → the app shows onboarding
                         }
                     } label: {
                         Label("Switch user", systemImage: "person.crop.circle.badge.xmark")

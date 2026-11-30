@@ -9,20 +9,14 @@
 
 import SwiftUI
 
-/// Four cards with the overall numbers, rating, score, score as White and as Black.
+/// Two cards with the overall numbers: current rapid rating and overall score.
 struct SummaryCardsView: View {
     let summary: SummaryStats
 
     var body: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 10) {
-                card(title: "Rating", value: "\(summary.rating)")
-                card(title: "Score", value: "\(Int(summary.overallScore.rounded()))%")
-            }
-            HStack(spacing: 10) {
-                card(title: "As White", value: "\(Int(summary.whiteScore.rounded()))%")
-                card(title: "As Black", value: "\(Int(summary.blackScore.rounded()))%")
-            }
+        HStack(spacing: 10) {
+            card(title: "Rapid rating", value: "\(summary.rating)")
+            card(title: "Score", value: "\(Int(summary.overallScore.rounded()))%")
         }
     }
 
@@ -42,6 +36,6 @@ struct SummaryCardsView: View {
 }
 
 #Preview {
-    SummaryCardsView(summary: SummaryStats(rating: 1120, overallScore: 54, whiteScore: 58, blackScore: 49))
+    SummaryCardsView(summary: SummaryStats(rating: 1120, overallScore: 54))
         .padding()
 }
