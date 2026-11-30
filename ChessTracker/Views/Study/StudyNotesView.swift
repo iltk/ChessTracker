@@ -11,7 +11,7 @@ struct StudyNotesView: View {
     @Environment(AuthService.self) private var authService
     @State private var viewModel = StudyNotesViewModel()
     @State private var showingAddNote = false
-
+    
     var body: some View {
         NavigationStack {
             List {
@@ -19,7 +19,7 @@ struct StudyNotesView: View {
                     Text(error)
                         .foregroundStyle(.red)
                 }
-
+                
                 ForEach(viewModel.notes) { note in
                     VStack(alignment: .leading, spacing: 4) {
                         Text(note.title)
@@ -32,30 +32,41 @@ struct StudyNotesView: View {
                                 .font(.subheadline)
                         }
                     }
+                    .swipeActions {
+                        Button(role: .destructive) {
+                            if let userID = authService.userID {
+                                Task {
+                                    await viewModel.deleteNote(note, userID: userID)
+                                }
+                            }
+                        } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
+                    }
                 }
-            }
-            .overlay {
-                if viewModel.notes.isEmpty {
-                    ContentUnavailableView("No study notes",
-                                           systemImage: "book",
-                                           description: Text("Notes about openings you want to improve appear here."))
+                .overlay {
+                    if viewModel.notes.isEmpty {
+                        ContentUnavailableView("No study notes",systemImage: "book",
+                                               description: Text("Notes about openings you want to improve appear here."))
+                    }
                 }
-            }
-            .toolbar {
-                Button {
-                    showingAddNote = true
-                } label: {
-                    Label("Add note", systemImage: "plus")
+                .toolbar {
+                    Button {
+                        showingAddNote = true
+                    } label: {
+                        Label("Add note", systemImage: "plus")
+                    }
+                    .disabled(authService.userID == nil)
                 }
-                .disabled(authService.userID == nil)
-            }
-            .sheet(isPresented: $showingAddNote) {
-                if let userID = authService.userID {
-                    AddNoteView(viewModel: viewModel, userID: userID)
+                .sheet(isPresented: $showingAddNote) {
+                    if let userID = authService.userID {
+                        AddNoteView(viewModel: viewModel, userID: userID)
+                    }
                 }
-            }            .task(id: authService.userID) {
-                if let userID = authService.userID {
-                    viewModel.start(userID: userID)
+                .task(id: authService.userID) {
+                    if let userID = authService.userID {
+                        viewModel.start(userID: userID)
+                    }
                 }
             }
         }

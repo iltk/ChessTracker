@@ -46,4 +46,12 @@ final class StudyNoteRepository {
     func add(_ note: StudyNote, userID: String) throws {
         _ = try collection(for: userID).addDocument(from: note)
     }
+    
+    /// Deletes a note from Firestore..
+    func delete(_ note: StudyNote, userID: String) async throws {
+        guard let id = note.id else {
+            return
+        }
+        try await collection(for: userID).document(id).delete()
+    }
 }

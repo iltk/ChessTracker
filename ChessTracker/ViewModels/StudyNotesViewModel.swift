@@ -34,4 +34,14 @@ final class StudyNotesViewModel {
             return false
         }
     }
+    
+    
+    func deleteNote(_ note: StudyNote, userID: String) async {
+        errorMessage = nil
+        do {
+            try await repository.delete(note, userID: userID)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
 }

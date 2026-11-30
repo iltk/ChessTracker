@@ -30,12 +30,6 @@ struct ChessComService {
     /// chess.com  asks to add this so if smth they can contact the one who sends api
     let userAgent = "ChessTracker/1.0 taracan096@gmail.com"
 
-    /// Gets a player's current ratings.
-    func fetchStats(username: String) async throws -> PlayerStatsDTO {
-        let data = try await fetchData(from: baseURL + username.lowercased() + "/stats")
-        return try makeDecoder().decode(PlayerStatsDTO.self, from: data)
-    }
-    
     /// Gets the URLs of all monthly game archives
     func fetchArchives(username: String) async throws -> [URL] {
         let data = try await fetchData(from: baseURL + username.lowercased() + "/games/archives")

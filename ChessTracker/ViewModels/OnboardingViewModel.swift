@@ -9,31 +9,34 @@ import Foundation
 import SwiftData
 import Observation
 
-/// Logic for the onboarding screen.
+/// Logic for the onboarding screen: finds the player and runs the first import.
 @Observable
 final class OnboardingViewModel {
     var username = ""
+    /// Text shown when the player is found.
     var playerSummary: String?
+    /// Error text shown in red, or nil when there's no error.
     var errorMessage: String?
     var isLoading = false
     var isImporting = false
-    /// How many games the import saved
+    /// How many games the import saved, or nil before importing.
     var importedCount: Int?
 
     let api = ChessComService()
 
+    /// The username without spaces, in lowercase.
     var cleanUsername: String {
         username.trimmingCharacters(in: .whitespaces).lowercased()
     }
 
-    /// Looks up the player on chess.com.
+    /// Checks that the player exists by loading their list of monthly archives.
     func findPlayer() async {
         playerSummary = nil
         errorMessage = nil
         isLoading = true
         do {
-            let stats = try await api.fetchStats(username: cleanUsername)
-            playerSummary = "\(cleanUsername) · \(stats.ratingSummary)"
+            let archives = try await api.fetchArchives(username: cleanUsername)
+            playerSummary = "\(cleanUsername) · \(archives.count) months of games"
         } catch {
             errorMessage = error.localizedDescription
         }
