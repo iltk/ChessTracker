@@ -18,7 +18,7 @@ struct RootTabView: View {
             StudyNotesView()
                 .tabItem { Label("Study", systemImage: "book") }
 
-            Text("Clubs")
+            ClubsView()
                 .tabItem { Label("Clubs", systemImage: "mappin.and.ellipse") }
         }
     }
