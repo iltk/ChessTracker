@@ -8,44 +8,36 @@
 import Foundation
 import SwiftData
 
-/// one  finished chess.com game
+/// One finished chess.com game, saved on the device with SwiftData.
 @Model
 final class Game {
-    
-    /// link to the game on chess.com.
-    @Attribute(.unique) var url: String   // uniqe , so importing the same game again updates it
+    /// Link to the game on chess.com. Unique, so importing the same game again updates it.
+    @Attribute(.unique) var url: String
+    /// When the game ended.
     var endDate: Date
     var timeClass: TimeClass
-    var rated: Bool
+    /// The colour the user played.
     var color: PieceColor
+    /// The result for the user.
     var result: GameResult
     var userRating: Int
     var opponentName: String
     var opponentRating: Int
-    /// short name used for grouping, e.g. "Sicilian Defense".
+    /// Opening family used for grouping, e.g. "Sicilian Defense".
     var openingFamily: String
-    /// full name, e.g. "Sicilian Defense Najdorf Variation".
-    var openingName: String
-    ///  full game record (PGN).
-    var pgn: String
-    var moveCount: Int
 
-    init(url: String, endDate: Date, timeClass: TimeClass, rated: Bool,
+    /// Creates a game with all of its values.
+    init(url: String, endDate: Date, timeClass: TimeClass,
          color: PieceColor, result: GameResult, userRating: Int,
-         opponentName: String, opponentRating: Int,
-         openingFamily: String, openingName: String, pgn: String, moveCount: Int) {
+         opponentName: String, opponentRating: Int, openingFamily: String) {
         self.url = url
         self.endDate = endDate
         self.timeClass = timeClass
-        self.rated = rated
         self.color = color
         self.result = result
         self.userRating = userRating
         self.opponentName = opponentName
         self.opponentRating = opponentRating
         self.openingFamily = openingFamily
-        self.openingName = openingName
-        self.pgn = pgn
-        self.moveCount = moveCount
     }
 }

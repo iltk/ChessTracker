@@ -7,92 +7,50 @@
 
 import Foundation
 
-/// A player's ratings for each time class, from the stats endpoint.
-/// A time class is nil if the player has never played it.
-struct PlayerStatsDTO: Decodable {
-    let chessBullet: ModeStatsDTO?
-    let chessBlitz: ModeStatsDTO?
-    let chessRapid: ModeStatsDTO?
-
-    /// showing the actual rating for the each subtype
-    var ratingSummary: String {
-        var parts: [String] = []
-        if let bullet = chessBullet {
-            parts.append("Bullet \(bullet.last.rating)")
-        }
-        if let blitz = chessBlitz {
-            parts.append("Blitz \(blitz.last.rating)")
-        }
-        if let rapid = chessRapid {
-            parts.append("Rapid \(rapid.last.rating)")
-        }
-        if parts.isEmpty {
-            return "No rated games yet"
-        }
-        return parts.joined(separator: " · ")
-    }
-}
-
-///  Only the latest rating is used
-struct ModeStatsDTO: Decodable {
-    let last: RatingDTO
-}
-
-/// single rating value
-struct RatingDTO: Decodable {
-    let rating: Int
-}
-
-
-/// The list of monthly archive URLs,
+/// The list of monthly archive URLs, oldest first.
 struct ArchivesDTO: Decodable {
     let archives: [URL]
 }
 
-/// All games from one monthly archive
+/// All games from one monthly archive.
 struct MonthlyGamesDTO: Decodable {
     let games: [GameDTO]
 }
 
-/// single game as chess.com sends it.
+/// One finished game, as chess.com sends it. Only the fields the app uses are listed.
 struct GameDTO: Decodable {
+    /// Link to the game on chess.com, used as its unique ID.
     let url: String
-    
-    /// The game record in pgn (Portable Game Notation)
-    let pgn: String?
+    /// When the game ended, as seconds since 1 January 1970.
     let endTime: Int
-    let rated: Bool
-    
-    /// game speed like bullet rapid etc
+    /// Game speed: "bullet", "blitz", "rapid" or "daily".
     let timeClass: String
-    
-    /// kind of chess was played where  "chess" is normal chess
+    /// "chess" for normal chess; other values are variants like "chess960".
     let rules: String
-    
-    /// link to the opening on chess.com, the opening name is read from it.
+    /// Link to the opening on chess.com; the opening name is read from it. Can be missing.
     let eco: String?
-    ///represent a single player in game
     let white: PlayerSideDTO
     let black: PlayerSideDTO
 
-    /// chess.com result codes that mean a draw
+    /// chess.com result codes that mean a draw.
     static let drawResults = ["agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"]
 
-    /// convert it to the game that app uses
+    /// Converts this game into a `Game` from the user's side.
+    /// Returns nil for variants, non-rapid games or games the user didn't play.
     func toGame(for username: String) -> Game? {
-        ///if this isn't normal chess, skip it
+        // Skip variants such as chess960.
         if rules != "chess" {
             return nil
         }
-        ///Skip games without a game record
-        guard let pgn else {
+        // Only rapid games are kept.
+        if timeClass != "rapid" {
             return nil
         }
 
-        ///find which side is the user
-        let player = username.lowercased()
-        let isWhite = white.username.lowercased() == player
-        let isBlack = black.username.lowercased() == player
+        // Which side is the user?
+        let me = username.lowercased()
+        let isWhite = white.username.lowercased() == me
+        let isBlack = black.username.lowercased() == me
         if !isWhite && !isBlack {
             return nil
         }
@@ -100,64 +58,43 @@ struct GameDTO: Decodable {
         let playerSide = isWhite ? white : black
         let opponent = isWhite ? black : white
 
-        // Result from the user's side, assume player lost intially
+        // Result from the user's side.
         var result = GameResult.loss
         if playerSide.result == "win" {
             result = .win
         } else if GameDTO.drawResults.contains(playerSide.result) {
             result = .draw
         }
-        
-        /// Gets the opening names from chess.com's opening link.
-        /// like /openings/Sicilian-Defense-Najdorf-Variation-6.Bg5"
-        /// to family "Sicilian Defense", full "Sicilian Defense Najdorf Variation 6.Bg5"
-        func openingNames() -> (family: String, full: String) {
-            
-            guard let eco else {
-                return ("Unknown", "Unknown")
-            }
-            
-            // Text after the last api  "/" like Sicilian-Defense-Najdorf-Variation-6.Bg5
-            let lastPart = eco.components(separatedBy: "/").last ?? ""
-            // split the name into words
-            let words = lastPart.components(separatedBy: "-")
-            // get first 2 words like Sicilian Defense
-            let family = words.prefix(2).joined(separator: " ")
-            /// sombine all words tg like Sicilian Defense Najdorf Variation 6.Bg5
-            let full = words.joined(separator: " ")
-            
-            return (family, full)
-        }
-
-        let opening = openingNames()
 
         return Game(
             url: url,
             endDate: Date(timeIntervalSince1970: TimeInterval(endTime)),
             timeClass: TimeClass(rawValue: timeClass) ?? .daily,
-            rated: rated,
             color: isWhite ? .white : .black,
             result: result,
             userRating: playerSide.rating,
             opponentName: opponent.username,
             opponentRating: opponent.rating,
-            openingFamily: opening.family,
-            openingName: opening.full,
-            pgn: pgn,
-            // pattern, number + dot + space ("1. ", "2. " etc) = one full move
-            moveCount: pgn.matches(of: /\d+\.\s/).count,
+            openingFamily: openingFamily()
         )
     }
-    
-    
+
+    /// Gets the opening family from chess.com's opening link.
+    /// "…/openings/Sicilian-Defense-Najdorf-Variation-6.Bg5" → "Sicilian Defense"
+    func openingFamily() -> String {
+        guard let eco else {
+            return "Unknown"                                    // game has no opening link
+        }
+        // Text after the last "/", e.g. "Sicilian-Defense-Najdorf-Variation-6.Bg5"
+        let lastPart = eco.components(separatedBy: "/").last ?? ""
+        let words = lastPart.components(separatedBy: "-")       // split the name into words
+        return words.prefix(2).joined(separator: " ")           // first 2 words, e.g. "Sicilian Defense"
+    }
 }
 
-/// songle player in a game
+/// One player in a game: their name, rating and how the game ended for them.
 struct PlayerSideDTO: Decodable {
     let username: String
     let rating: Int
     let result: String
 }
-
-
-
