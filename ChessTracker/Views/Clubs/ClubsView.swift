@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import MapKit
 
 struct ClubsView: View {
     @State private var locationManager = LocationManager()
@@ -18,10 +19,38 @@ struct ClubsView: View {
                     Text("Location access is off. Turn it on in Settings to find clubs near you.")
                         .foregroundStyle(.secondary)
                 } else if locationManager.location == nil || viewModel.isLoading {
-                    ProgressView("Finding your location…")
+                    ProgressView("Finding clubs near you…")
                 } else if let city = viewModel.city {
                     Text("Clubs near \(city)")
                         .font(.headline)
+
+                    if viewModel.clubs.isEmpty {
+                        Text("No chess clubs found within 10 km.")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        
+                        Map {
+                            ForEach(viewModel.clubs) { club in
+                                Marker(club.name, coordinate: club.coordinate)
+                            }
+                        }
+                        .frame(height: 250)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+
+                    ForEach(viewModel.clubs) { club in
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(club.name)
+                                Text(club.address)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Text(String(format: "%.1f km", club.distanceKm))
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                 }
 
                 if let error = locationManager.errorMessage ?? viewModel.errorMessage {
