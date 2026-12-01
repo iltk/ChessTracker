@@ -44,29 +44,30 @@ struct StudyNotesView: View {
                         }
                     }
                 }
-                .overlay {
-                    if viewModel.notes.isEmpty {
-                        ContentUnavailableView("No study notes",systemImage: "book",
-                                               description: Text("Notes about openings you want to improve appear here."))
-                    }
+            }
+            .navigationTitle("Study")
+            .overlay {
+                if viewModel.notes.isEmpty {
+                    ContentUnavailableView("No study notes", systemImage: "book",
+                                           description: Text("Notes about openings you want to improve appear here."))
                 }
-                .toolbar {
-                    Button {
-                        showingAddNote = true
-                    } label: {
-                        Label("Add note", systemImage: "plus")
-                    }
-                    .disabled(authService.userID == nil)
+            }
+            .toolbar {
+                Button {
+                    showingAddNote = true
+                } label: {
+                    Label("Add note", systemImage: "plus")
                 }
-                .sheet(isPresented: $showingAddNote) {
-                    if let userID = authService.userID {
-                        AddNoteView(viewModel: viewModel, userID: userID)
-                    }
+                .disabled(authService.userID == nil)
+            }
+            .sheet(isPresented: $showingAddNote) {
+                if let userID = authService.userID {
+                    AddNoteView(viewModel: viewModel, userID: userID)
                 }
-                .task(id: authService.userID) {
-                    if let userID = authService.userID {
-                        viewModel.start(userID: userID)
-                    }
+            }
+            .task(id: authService.userID) {
+                if let userID = authService.userID {
+                    viewModel.start(userID: userID)
                 }
             }
         }
