@@ -55,11 +55,21 @@
 			);
 			target = 41C13B8E30BF4C8C0098263F /* ChessTrackerWidgetExtension */;
 		};
+		41C13BAC30BF51030098263F /* Exceptions for "ChessTracker" folder in "ChessTrackerWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/WidgetData.swift,
+			);
+			target = 41C13B8E30BF4C8C0098263F /* ChessTrackerWidgetExtension */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		41966F3530A8E41500A9034F /* ChessTracker */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				41C13BAC30BF51030098263F /* Exceptions for "ChessTracker" folder in "ChessTrackerWidgetExtension" target */,
+			);
 			path = ChessTracker;
 			sourceTree = "<group>";
 		};

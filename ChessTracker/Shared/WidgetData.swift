@@ -14,7 +14,7 @@ nonisolated struct WidgetData: Codable {
 
 /// Saves and loads the widget's numbers in the App Group, which the app and the widget share.
 nonisolated enum WidgetStore {
-    static let groupID = "group.com.illiaTkach.ChessTracker"
+    static let groupID = "group.illiaTkach.ChessTracker"
     static let key = "widgetData"
 
     /// Saves the numbers as JSON so the widget can read them.
