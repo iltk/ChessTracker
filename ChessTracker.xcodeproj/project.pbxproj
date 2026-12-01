@@ -10,16 +10,65 @@
 		41966F4E30A8EF9100A9034F /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 41966F4D30A8EF9100A9034F /* FirebaseAuth */; };
 		41966F5030A8EF9100A9034F /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 41966F4F30A8EF9100A9034F /* FirebaseFirestore */; };
 		41966F5330A8F03100A9034F /* ChessKit in Frameworks */ = {isa = PBXBuildFile; productRef = 41966F5230A8F03100A9034F /* ChessKit */; };
+		41C13B9230BF4C8D0098263F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 41C13B9130BF4C8D0098263F /* WidgetKit.framework */; };
+		41C13B9430BF4C8D0098263F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 41C13B9330BF4C8D0098263F /* SwiftUI.framework */; };
+		41C13B9F30BF4C8D0098263F /* ChessTrackerWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 41C13B8F30BF4C8C0098263F /* ChessTrackerWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		41C13B9D30BF4C8D0098263F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 41966F2B30A8E41500A9034F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 41C13B8E30BF4C8C0098263F;
+			remoteInfo = ChessTrackerWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		41C13BA030BF4C8D0098263F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				41C13B9F30BF4C8D0098263F /* ChessTrackerWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		41966F3330A8E41500A9034F /* ChessTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChessTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		41C13B8F30BF4C8C0098263F /* ChessTrackerWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ChessTrackerWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		41C13B9130BF4C8D0098263F /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		41C13B9330BF4C8D0098263F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		41C13BA630BF4E8E0098263F /* ChessTrackerWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ChessTrackerWidgetExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		41C13BA330BF4C8D0098263F /* Exceptions for "ChessTrackerWidget" folder in "ChessTrackerWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 41C13B8E30BF4C8C0098263F /* ChessTrackerWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		41966F3530A8E41500A9034F /* ChessTracker */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ChessTracker;
+			sourceTree = "<group>";
+		};
+		41C13B9530BF4C8D0098263F /* ChessTrackerWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				41C13BA330BF4C8D0098263F /* Exceptions for "ChessTrackerWidget" folder in "ChessTrackerWidgetExtension" target */,
+			);
+			path = ChessTrackerWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -35,13 +84,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		41C13B8C30BF4C8C0098263F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				41C13B9430BF4C8D0098263F /* SwiftUI.framework in Frameworks */,
+				41C13B9230BF4C8D0098263F /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		41966F2A30A8E41500A9034F = {
 			isa = PBXGroup;
 			children = (
+				41C13BA630BF4E8E0098263F /* ChessTrackerWidgetExtension.entitlements */,
 				41966F3530A8E41500A9034F /* ChessTracker */,
+				41C13B9530BF4C8D0098263F /* ChessTrackerWidget */,
+				41C13B9030BF4C8D0098263F /* Frameworks */,
 				41966F3430A8E41500A9034F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -50,8 +111,18 @@
 			isa = PBXGroup;
 			children = (
 				41966F3330A8E41500A9034F /* ChessTracker.app */,
+				41C13B8F30BF4C8C0098263F /* ChessTrackerWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		41C13B9030BF4C8D0098263F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				41C13B9130BF4C8D0098263F /* WidgetKit.framework */,
+				41C13B9330BF4C8D0098263F /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -64,10 +135,12 @@
 				41966F2F30A8E41500A9034F /* Sources */,
 				41966F3030A8E41500A9034F /* Frameworks */,
 				41966F3130A8E41500A9034F /* Resources */,
+				41C13BA030BF4C8D0098263F /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				41C13B9E30BF4C8D0098263F /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				41966F3530A8E41500A9034F /* ChessTracker */,
@@ -82,6 +155,28 @@
 			productReference = 41966F3330A8E41500A9034F /* ChessTracker.app */;
 			productType = "com.apple.product-type.application";
 		};
+		41C13B8E30BF4C8C0098263F /* ChessTrackerWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 41C13BA430BF4C8D0098263F /* Build configuration list for PBXNativeTarget "ChessTrackerWidgetExtension" */;
+			buildPhases = (
+				41C13B8B30BF4C8C0098263F /* Sources */,
+				41C13B8C30BF4C8C0098263F /* Frameworks */,
+				41C13B8D30BF4C8C0098263F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				41C13B9530BF4C8D0098263F /* ChessTrackerWidget */,
+			);
+			name = ChessTrackerWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = ChessTrackerWidgetExtension;
+			productReference = 41C13B8F30BF4C8C0098263F /* ChessTrackerWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -93,6 +188,9 @@
 				LastUpgradeCheck = 2620;
 				TargetAttributes = {
 					41966F3230A8E41500A9034F = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					41C13B8E30BF4C8C0098263F = {
 						CreatedOnToolsVersion = 26.2;
 					};
 				};
@@ -116,12 +214,20 @@
 			projectRoot = "";
 			targets = (
 				41966F3230A8E41500A9034F /* ChessTracker */,
+				41C13B8E30BF4C8C0098263F /* ChessTrackerWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		41966F3130A8E41500A9034F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		41C13B8D30BF4C8C0098263F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -138,7 +244,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		41C13B8B30BF4C8C0098263F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		41C13B9E30BF4C8D0098263F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 41C13B8E30BF4C8C0098263F /* ChessTrackerWidgetExtension */;
+			targetProxy = 41C13B9D30BF4C8D0098263F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		41966F3C30A8E41600A9034F /* Debug */ = {
@@ -265,8 +386,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ChessTracker/ChessTracker.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2898QV5QQ8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Chess Tracker uses your location to find chess clubs near you";
@@ -297,8 +420,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ChessTracker/ChessTracker.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2898QV5QQ8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Chess Tracker uses your location to find chess clubs near you";
@@ -324,6 +449,70 @@
 			};
 			name = Release;
 		};
+		41C13BA130BF4C8D0098263F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = ChessTrackerWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2898QV5QQ8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ChessTrackerWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ChessTrackerWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = illiaTkach.ChessTracker.ChessTrackerWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		41C13BA230BF4C8D0098263F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = ChessTrackerWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2898QV5QQ8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ChessTrackerWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ChessTrackerWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = illiaTkach.ChessTracker.ChessTrackerWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -341,6 +530,15 @@
 			buildConfigurations = (
 				41966F3F30A8E41600A9034F /* Debug */,
 				41966F4030A8E41600A9034F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		41C13BA430BF4C8D0098263F /* Build configuration list for PBXNativeTarget "ChessTrackerWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41C13BA130BF4C8D0098263F /* Debug */,
+				41C13BA230BF4C8D0098263F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
