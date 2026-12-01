@@ -32,9 +32,6 @@ struct GameDTO: Decodable {
     let white: PlayerSideDTO
     let black: PlayerSideDTO
 
-    /// chess.com result codes that mean a draw.
-    static let drawResults = ["agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"]
-
     /// Converts this game into a `Game` from the user's side.
     /// Returns nil for variants, non-rapid games or games the user didn't play.
     func toGame(for username: String) -> Game? {
@@ -58,12 +55,12 @@ struct GameDTO: Decodable {
         let playerSide = isWhite ? white : black
         let opponent = isWhite ? black : white
 
-        // Result from the user's side.
-        var result = GameResult.loss
+        // Result from the user's side, if nobody win, it's a draw
+        var result = GameResult.draw
         if playerSide.result == "win" {
             result = .win
-        } else if GameDTO.drawResults.contains(playerSide.result) {
-            result = .draw
+        } else if opponent.result == "win" {
+            result = .loss
         }
 
         return Game(
